@@ -137,7 +137,7 @@ public class PanchangActivity extends Activity {
         if (ok) { // tap: today; hold: settings
             if (e.getAction() == KeyEvent.ACTION_DOWN) {
                 if (e.getRepeatCount() == 0) okLong = false;
-                else if (!okLong && e.getEventTime() - e.getDownTime() > 600) {
+                else if (!okLong && (e.isLongPress() || e.getEventTime() - e.getDownTime() > 600)) {
                     okLong = true;
                     openSettings();
                 }
